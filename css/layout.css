@@ -1,0 +1,162 @@
+/* ===========================================================
+   🌍 LAYOUT.CSS — CLEAN HEADER & FOOTER DESIGN (WHITE THEME)
+   =========================================================== */
+
+/* 🧭 COMMON HEADER & FOOTER STYLES */
+.site-header,
+.site-footer {
+  background: var(--card);                     /* White background (from base.css) */
+  color: var(--text);                          /* Normal dark text color */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);   /* Soft shadow for subtle depth */
+  position: relative;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Thin border for light separation */
+}
+
+/* 📦 INNER CONTAINERS (Header + Footer) */
+.header-inner,
+.footer-inner {
+  display: flex;                               /* Flexbox for alignment */
+  align-items: center;                         /* Vertically center items */
+  justify-content: space-between;              /* Space between left & right */
+  gap: 1rem;                                   /* Small gap between elements */
+  padding: 0.75rem 1.5rem;                     /* Inner spacing */
+  max-width: 1100px;                           /* Limit content width */
+  margin: 0 auto;                              /* Center horizontally */
+}
+
+/* 💼 BRAND SECTION (Logo + Text) */
+.brand {
+  display: flex;                               /* Logo + text side by side */
+  align-items: center;                         /* Vertically centered */
+  gap: 0.5rem;                                 /* Space between logo and name */
+  text-decoration: none;                       /* Remove underline from link */
+  color: var(--text);                          /* Inherit main text color */
+  transition: transform 0.2s ease;
+}
+
+.brand:hover {
+  transform: translateY(-2px);                 /* Slight hover animation */
+}
+
+/* 🖼️ LOGO STYLE */
+.logo {
+  height: 40px;                                /* Fixed logo height */
+  width: auto;                                 /* Maintain aspect ratio */
+}
+
+/* 🏷️ BRAND NAME */
+.brand-name {
+  font-size: 1.1rem;                           /* Medium text size */
+  font-weight: 600;                            /* Slightly bold */
+}
+
+/* 🧭 NAVIGATION LINKS */
+.main-nav a {
+  text-decoration: none;                       /* Remove underline */
+  color: var(--muted);                         /* Soft gray for neutral look */
+  margin: 0 0.75rem;                           /* Space between links */
+  font-weight: 500;                            /* Slightly bold text */
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* 🌈 HOVER EFFECT ON NAV LINKS */
+.main-nav a:hover {
+  color: var(--primary);                       /* Turn blue when hovered */
+  transform: translateY(-1px);                 /* Small lift on hover */
+}
+
+/* ⚙️ HEADER ACTIONS (Right-side icons/buttons) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 🌓 DARK MODE TOGGLE BUTTON STYLE */
+.icon-btn {
+  background: transparent;                     /* No background by default */
+  border: 1px solid rgba(0, 0, 0, 0.1);        /* Light border around button */
+  border-radius: 6px;                          /* Slightly rounded */
+  padding: 0.4rem 0.6rem;                      /* Small size */
+  font-size: 1.1rem;                           /* Emoji or icon size */
+  color: var(--text);                          /* Normal text color */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* 🌓 Hover effect for dark mode button */
+.icon-btn:hover {
+  background: var(--primary);                  /* Blue background when hovered */
+  color: white;                                /* White icon/text */
+  transform: rotate(10deg);                    /* Small rotation animation */
+}
+
+/* 📱 RESPONSIVE DESIGN — TABLET & MOBILE */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;                    /* Stack header vertically */
+    align-items: flex-start;                   /* Align to the left */
+  }
+
+  .main-nav {
+    margin-top: 0.5rem;
+  }
+
+  .main-nav a {
+    margin: 0 0.5rem 0.5rem 0;                /* Reduce spacing */
+  }
+}
+
+/* 🦶 FOOTER STYLING */
+.site-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);   /* Border above footer */
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.03);  /* Soft top shadow */
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* 📜 FOOTER INNER CONTENT */
+.footer-inner {
+  flex-direction: column;                      /* Stack items vertically */
+  gap: 0.5rem;
+}
+
+/* 📄 COPYRIGHT TEXT */
+.site-footer p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 🩷 SMALL TEXT BELOW COPYRIGHT */
+.site-footer small {
+  color: var(--muted);                         /* Light gray */
+  font-size: 0.85rem;
+  transition: color 0.3s ease;
+}
+
+.site-footer small:hover {
+  color: var(--primary);                       /* Turns blue when hovered */
+  cursor: pointer;
+}
+
+/* 🌙 DARK MODE ADJUSTMENTS */
+body.dark .site-header,
+body.dark .site-footer {
+  background: var(--card);                     /* Use dark card color */
+  color: var(--text);                          /* Light text in dark mode */
+}
+
+body.dark .icon-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark .main-nav a {
+  color: var(--muted);
+}
+
+body.dark .main-nav a:hover {
+  color: var(--primary);
+}

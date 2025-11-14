@@ -1,0 +1,57 @@
+/* 🎯 BUTTON STYLES (Common design for all buttons) */
+.btn {
+  display: inline-flex;          /* Makes button behave like inline + flexbox for alignment */
+  align-items: center;           /* Vertically centers content (like icons + text) */
+  justify-content: center;       /* Horizontally centers content */
+  gap: 0.5rem;                   /* Adds space between icon and text */
+  padding: 0.6rem 1rem;          /* Button inner spacing (top/bottom + left/right) */
+  border-radius: 8px;            /* Rounded corners for smooth look */
+  border: 1px solid transparent; /* Transparent border to prevent layout shifts */
+  cursor: pointer;               /* Shows pointer hand on hover */
+  background: transparent;       /* Default: no background color */
+  transition: transform 0.12s ease, box-shadow 0.12s ease; /* Smooth hover animation */
+}
+
+/* 🧭 When button is focused using keyboard (Tab key) */
+.btn:focus {
+  outline: 2px solid rgba(10,115,255,0.25); /* Blue glow outline */
+  outline-offset: 2px;                      /* Small space between border and outline */
+}
+
+/* 🖱️ When mouse hovers over button */
+.btn:hover {
+  transform: translateY(-1px); /* Moves button slightly upward to show click effect */
+}
+
+/* 💙 PRIMARY BUTTON (used for main actions like Submit, Next) */
+.btn--primary {
+  background: var(--primary);                    /* Blue background (from base.css variable) */
+  color: white;                                 /* White text color */
+  box-shadow: 0 6px 18px rgba(10,115,255,0.12); /* Light blue shadow under button */
+}
+
+/* 🔘 SMALL ICON BUTTON (for header icons like dark mode toggle) */
+.icon-btn {
+  padding: 0.4rem 0.6rem; /* Smaller padding than normal buttons */
+  border-radius: 6px;     /* Slightly less round than normal button */
+}
+
+/* 💬 HINT TEXT (used below inputs for extra info like file size) */
+.hint {
+  font-size: 0.9rem;         /* Slightly smaller text */
+  color: var(--muted);       /* Light gray color (from base.css variable) */
+}
+
+/* ❌ ERROR MESSAGE (shown under invalid inputs) */
+.error {
+  color: var(--error);       /* Red color for error text */
+  font-size: 0.9rem;         /* Small text size */
+  margin-top: 0.25rem;       /* Small space between input and error text */
+}
+
+/* 📄 FILE INFO TEXT (shows selected file name & size below file input) */
+.file-info {
+  margin: 0.4rem 0;          /* Small vertical margin */
+  color: var(--muted);       /* Light gray text */
+  font-size: 0.95rem;        /* Medium text size */
+}

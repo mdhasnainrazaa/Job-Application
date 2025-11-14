@@ -1,0 +1,116 @@
+/* 🌍 SITE HEADER BASE STYLE */
+.site-header {
+  background: var(--card);                      /* White background (from base.css) */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);    /* Light shadow below header */
+  position: sticky;                             /* Header stays on top while scrolling */
+  top: 0;                                       /* Stick to top */
+  z-index: 1000;                                /* Keep above other elements */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Thin border for separation */
+}
+
+/* 📦 INNER CONTAINER – keeps header content aligned nicely */
+.header-inner {
+  display: flex;                                /* Flexbox for layout */
+  justify-content: space-between;               /* Space between brand, nav, and actions */
+  align-items: center;                          /* Vertically center items */
+  gap: 1rem;                                    /* Space between flex items */
+  padding: 0.75rem 1.5rem;                      /* Inside spacing */
+  max-width: 1100px;                            /* Limit header width */
+  margin: 0 auto;                               /* Center the content */
+}
+
+/* 💼 BRAND SECTION (Logo + Text) */
+.brand {
+  display: flex;                                /* Logo + text side-by-side */
+  align-items: center;                          /* Vertically align logo and name */
+  gap: 0.5rem;                                  /* Space between logo and name */
+  text-decoration: none;                        /* Remove underline from link */
+  color: var(--text);                           /* Inherit main text color */
+  transition: transform 0.2s ease;              /* Small hover animation */
+}
+
+/* 🖼️ LOGO IMAGE STYLE */
+.logo {
+  height: 40px;                                 /* Fixed height for consistency */
+  width: auto;                                  /* Keep original logo proportions */
+}
+
+/* 🔤 BRAND NAME TEXT */
+.brand-name {
+  font-size: 1.1rem;                            /* Medium text size */
+  font-weight: 600;                             /* Slightly bold */
+}
+
+/* 🧭 NAVIGATION LINKS */
+.main-nav a {
+  text-decoration: none;                        /* Remove underline */
+  color: var(--muted);                          /* Soft gray color */
+  margin: 0 0.75rem;                            /* Space between links */
+  font-weight: 500;                             /* Slightly bold for readability */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* 🌈 HOVER & ACTIVE LINK STYLES */
+.main-nav a:hover {
+  color: var(--primary);                        /* Blue color on hover */
+  transform: translateY(-1px);                  /* Slight lift when hovered */
+}
+
+/* ⚙️ HEADER ACTIONS (Dark Mode Button) */
+.header-actions {
+  display: flex;                                /* Place buttons side-by-side */
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 🌓 DARK MODE TOGGLE BUTTON STYLE */
+.icon-btn {
+  background: transparent;                      /* No background by default */
+  border: 1px solid rgba(0, 0, 0, 0.08);        /* Light gray border */
+  border-radius: 6px;                           /* Slightly rounded */
+  padding: 0.4rem 0.6rem;                       /* Small padding */
+  font-size: 1.1rem;                            /* Slightly larger for emoji/icon */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 🌓 Hover effect for dark mode button */
+.icon-btn:hover {
+  background: var(--primary);                   /* Blue background on hover */
+  color: #fff;                                  /* White icon color */
+  transform: rotate(10deg);                     /* Small rotation animation */
+}
+
+/* 📱 RESPONSIVE DESIGN – for tablets and mobiles */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;                     /* Stack elements vertically */
+    align-items: flex-start;                    /* Align to left */
+  }
+
+  .main-nav {
+    margin-top: 0.5rem;
+  }
+
+  .main-nav a {
+    margin: 0 0.5rem 0.5rem 0;                 /* Smaller spacing between links */
+  }
+}
+
+/* 🌙 DARK MODE STYLING (when body.dark is active) */
+body.dark .site-header {
+  background: var(--card);                      /* Dark header background */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark .main-nav a {
+  color: var(--muted);                          /* Softer gray for dark mode */
+}
+
+body.dark .main-nav a:hover {
+  color: var(--primary);                        /* Blue highlight still visible */
+}
+
+body.dark .icon-btn {
+  border: 1px solid rgba(255, 255, 255, 0.15);  /* Light border in dark mode */
+}

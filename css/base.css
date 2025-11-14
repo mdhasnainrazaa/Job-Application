@@ -1,0 +1,60 @@
+:root {
+  --primary: #0a73ff;   /* Main blue color used for buttons, progress bar, etc. */
+  --bg: #f6f8fb;        /* Page background color */
+  --card: #ffffff;      /* Form card or white box background */
+  --text: #222;         /* Normal text color (dark gray) */
+  --muted: #6b7280;     /* Lighter gray text (for hints, small text) */
+  --error: #e11d48;     /* Red color for error messages */
+}
+
+/* 🧱 GLOBAL RESET + BASIC SETTINGS */
+* {
+  box-sizing: border-box;  /* Makes width and height include padding and border */
+}
+
+html, body {
+  height: 100%;  /* Makes sure page takes full height */
+  margin: 0;     /* Removes default margin */
+}
+
+/* 🖋️ MAIN PAGE STYLE */
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);     /* Use background color variable */
+  color: var(--text);        /* Use main text color */
+  line-height: 1.4;          /* Adds some space between lines for better readability */
+
+  /* Smoother text rendering on screens */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 📦 CONTAINER CLASS (Used for header/footer sections) */
+.container {
+  max-width: 1100px;   /* Maximum width of content */
+  margin: 0 auto;      /* Centers the content horizontally */
+  padding: 0 1rem;     /* Adds left and right spacing */
+}
+
+/* 🌙 DARK MODE COLORS (When body has .dark class) */
+body.dark {
+  --bg: #0b1220;       /* Dark background */
+  --card: #071026;     /* Dark card or box background */
+  --text: #e6eef7;     /* Light text */
+  --muted: #98a6bf;    /* Muted gray for dark mode */
+  --primary: #60a5fa;  /* Light blue for dark mode buttons */
+}
+
+/* 🧩 SMALL HELPER CLASSES */
+
+/* Hide elements (used for steps or conditional fields) */
+.hidden {
+  display: none;
+}
+
+/* Muted text style (used for hints or small info text) */
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}

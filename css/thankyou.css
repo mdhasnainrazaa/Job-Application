@@ -1,0 +1,87 @@
+/* 🌤️ PAGE BACKGROUND & CENTERING */
+.thankyou {
+  display: flex;                   /* Use flexbox to center the card */
+  align-items: center;             /* Vertically center */
+  justify-content: center;         /* Horizontally center */
+  min-height: 80vh;                /* Take 80% of the viewport height */
+  background: var(--bg);           /* Light gray background from base.css */
+  padding: 1rem;                   /* Add small padding on small screens */
+}
+
+/* 🪧 WHITE CARD DESIGN */
+.thankyou-card {
+  background: var(--card);         /* White card background */
+  padding: 2rem 3rem;              /* Space inside the card */
+  border-radius: 12px;             /* Rounded corners */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); /* Soft drop shadow for 3D look */
+  text-align: center;              /* Center all text */
+  max-width: 480px;                /* Limit card width for nice balance */
+  animation: fadeIn 0.6s ease both;/* Smooth entry animation */
+}
+
+/* 🏷️ MAIN HEADING */
+.thankyou-card h1 {
+  color: var(--primary);           /* Blue color from your theme */
+  margin-bottom: 1rem;             /* Space below heading */
+  font-size: 2rem;                 /* Slightly larger font */
+  font-weight: 700;                /* Bold for importance */
+}
+
+/* 💬 PARAGRAPH TEXT */
+.thankyou-card p {
+  color: var(--text);              /* Dark gray text color */
+  margin-bottom: 1rem;             /* Space between paragraphs */
+  font-size: 1rem;                 /* Normal size */
+  line-height: 1.6;                /* Easy-to-read spacing between lines */
+}
+
+/* 🔵 BUTTON STYLE */
+.thankyou-card .btn {
+  display: inline-block;           /* Let button stay in line */
+  background: var(--primary);      /* Blue background */
+  color: white;                    /* White text */
+  padding: 0.8rem 1.5rem;          /* Comfortable padding */
+  border-radius: 8px;              /* Rounded corners */
+  text-decoration: none;           /* Remove underline from link */
+  font-weight: 600;                /* Slightly bold text */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+/* ✨ BUTTON HOVER EFFECT */
+.thankyou-card .btn:hover {
+  background: #0056b3;             /* Darker blue when hovered */
+  transform: translateY(-2px);     /* Slight lift-up animation */
+}
+
+/* ⚙️ MUTED TEXT BELOW BUTTON */
+.muted {
+  color: var(--muted);             /* Lighter gray */
+  font-size: 0.9rem;               /* Smaller font */
+}
+
+/* 📱 RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  .thankyou-card {
+    padding: 1.5rem;               /* Reduce padding on smaller devices */
+  }
+
+  .thankyou-card h1 {
+    font-size: 1.6rem;             /* Slightly smaller heading */
+  }
+
+  .thankyou-card p {
+    font-size: 0.95rem;            /* Slightly smaller text */
+  }
+}
+
+/* 🎞️ FADE-IN ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;                    /* Start invisible */
+    transform: translateY(20px);   /* Slightly lower position */
+  }
+  to {
+    opacity: 1;                    /* Fully visible */
+    transform: translateY(0);      /* Moves to normal position */
+  }
+}

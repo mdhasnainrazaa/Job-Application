@@ -1,0 +1,172 @@
+/* 🧱 MAIN FORM CONTAINER (the white box that holds the whole form) */
+.form-container {
+  max-width: 720px;                        /* Maximum width of the form box */
+  margin: 2rem auto;                       /* Centers form horizontally with top/bottom space */
+  padding: 2rem;                           /* Inner space inside the form box */
+  background: var(--card);                 /* White background (from color variables) */
+  border-radius: 12px;                     /* Smooth rounded corners */
+  box-shadow: 0 10px 30px rgba(2,6,23,0.06); /* Soft shadow to make box look elevated */
+}
+
+/* 🏷️ HEADING STYLES INSIDE FORM */
+.form-container h1 {
+  margin-top: 0;              /* Removes top space above heading */
+  margin-bottom: 1rem;        /* Adds space below heading */
+  font-size: 1.5rem;          /* Larger text for main title */
+}
+
+/* 📊 PROGRESS BAR AREA */
+.progress-wrap {
+  margin-bottom: 1rem;        /* Space below progress bar area */
+}
+
+/* Text and label section above progress bar */
+.progress-labels {
+  display: flex;                           /* Aligns items side by side */
+  justify-content: space-between;          /* Puts labels on opposite ends */
+  align-items: center;                     /* Vertically centers text */
+  margin-bottom: 0.4rem;                   /* Small gap below labels */
+}
+
+/* Empty bar background (light gray) */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e6eefb;                     /* Light background color */
+  border-radius: 8px;                      /* Rounded ends of progress bar */
+  overflow: hidden;                        /* Keeps inner bar from overflowing */
+}
+
+/* Blue moving part of the progress bar */
+#progress {
+  height: 100%;
+  width: 25%;                              /* Default width (25% for step 1 of 4) */
+  background: var(--primary);              /* Main blue color */
+  transition: width 0.35s ease;            /* Smooth animation when bar fills */
+}
+
+/* 🧩 FORM STEP (each page/section in multi-step form) */
+.form-step {
+  display: none;                           /* Hidden by default */
+  animation: fadeIn 0.25s ease both;       /* Fade-in animation when shown */
+}
+
+/* Show only the current active step */
+.form-step.active {
+  display: block;
+}
+
+/* Subheadings inside each step */
+.form-step h2 {
+  margin-top: 0;
+}
+
+/* 🏷️ LABELS FOR INPUT FIELDS */
+label {
+  display: inline-block;                   /* Allows margin and padding control */
+  margin: 0.6rem 0 0.25rem 0;              /* Top and bottom spacing around label */
+  font-weight: 600;                        /* Slightly bold text for readability */
+}
+
+/* ✏️ INPUT & TEXTAREA STYLES (also file input) */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+textarea,
+input[type="file"] {
+  width: 100%;                             /* Full width of container */
+  padding: 0.8rem;                         /* Inner space inside the field */
+  border-radius: 8px;                      /* Rounded corners */
+  border: 1px solid #e6e9ef;               /* Light gray border */
+  background: transparent;                 /* Matches background color */
+  font-size: 0.95rem;                      /* Medium font size */
+  color: var(--text);                      /* Main text color */
+}
+
+/* 📝 TEXTAREA SPECIAL SETTINGS */
+textarea {
+  min-height: 80px;                        /* Minimum height for message box */
+  resize: vertical;                        /* User can resize only up/down */
+}
+
+/* ✨ FOCUS EFFECT (when user clicks or tabs into an input) */
+input:focus,
+textarea:focus {
+  border-color: var(--primary);            /* Blue border when focused */
+  box-shadow: 0 6px 18px rgba(10,115,255,0.06); /* Soft glow shadow */
+  outline: none;                           /* Removes default blue outline */
+}
+
+/* 🔘 BUTTONS AREA BELOW INPUTS */
+.form-actions {
+  display: flex;                           /* Aligns buttons side-by-side */
+  gap: 0.5rem;                             /* Space between buttons */
+  margin-top: 1rem;                        /* Space above buttons */
+  justify-content: flex-end;               /* Pushes buttons to the right */
+}
+
+/* Back (previous) button style – looks lighter */
+.form-actions .prev {
+  background: transparent;                 /* No background color */
+  border: 1px solid rgba(0,0,0,0.06);      /* Light gray border */
+}
+
+/* 👁️ REVIEW SECTION (Step 4 summary display) */
+.review p {
+  margin: 0.3rem 0;                        /* Small gap between review lines */
+}
+
+/* ❌ ERROR STATE (invalid input border) */
+.invalid {
+  border-color: var(--error) !important;   /* Red border when input is invalid */
+}
+
+/* ✅ THANK YOU PAGE STYLING */
+.thankyou {
+  display: flex;                           /* Centers card in page */
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;                        /* Takes up 60% of screen height */
+}
+
+/* The white card on thank you page */
+.thankyou-card {
+  background: var(--card);                 /* White box */
+  padding: 2rem;                           /* Inner space */
+  border-radius: 10px;                     /* Rounded edges */
+  text-align: center;                      /* Center-align text */
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06); /* Soft shadow effect */
+}
+
+/* Small muted text (like hint) */
+.muted {
+  color: var(--muted);
+}
+
+/* 📱 RESPONSIVE DESIGN – for mobile screens */
+@media (max-width: 600px) {
+  /* Form padding smaller on mobile */
+  .form-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  /* Stack buttons vertically on mobile */
+  .form-actions {
+    flex-direction: column-reverse;        /* "Back" below "Next" */
+    align-items: stretch;                  /* Buttons fill full width */
+  }
+}
+
+/* 🎞️ FADE-IN ANIMATION for form steps */
+@keyframes fadeIn {
+  from {
+    opacity: 0;                            /* Start invisible */
+    transform: translateY(6px);            /* Slightly moved down */
+  }
+  to {
+    opacity: 1;                            /* Fully visible */
+    transform: none;                       /* Back to original position */
+  }
+}

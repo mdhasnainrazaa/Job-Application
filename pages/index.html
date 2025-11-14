@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply – Taskify Careers</title>
+  <meta name="description" content="Apply for jobs at Taskify with our simple online application form.">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/form.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="form-container" id="main" tabindex="-1">
+    <h1>Job Application</h1>
+
+    <div class="progress-wrap" aria-hidden="false">
+      <div class="progress-labels">
+        <span class="progress-step-label">Step <span id="currentStep">1</span> / <span id="totalSteps">4</span></span>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><div id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"></div></div>
+    </div>
+
+    <form id="jobForm" novalidate>
+      <!-- Step 1 -->
+      <div class="form-step" data-step="0" aria-hidden="false">
+        <h2>Step 1: Personal Info</h2>
+
+        <label for="name">Full Name <span aria-hidden="true">*</span></label>
+        <input id="name" type="text" name="name" placeholder="Full Name" required>
+
+        <label for="email">Email <span aria-hidden="true">*</span></label>
+        <input id="email" type="email" name="email" placeholder="you@domain.com" required>
+
+        <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+        <input id="phone" type="tel" name="phone" placeholder="+91 98765 43210" required>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn--primary next">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" data-step="1" aria-hidden="true">
+        <h2>Step 2: Experience</h2>
+
+        <label for="experience">Years of Experience <span aria-hidden="true">*</span></label>
+        <input id="experience" type="number" name="experience" placeholder="e.g., 3" min="0" required>
+
+        <div id="leadershipWrapper" class="conditional hidden">
+          <label for="leadership">Leadership roles held (brief)</label>
+          <textarea id="leadership" name="leadership" placeholder="Team lead, project lead, etc."></textarea>
+        </div>
+
+        <label for="skills">Key Skills (comma separated) <span aria-hidden="true">*</span></label>
+        <input id="skills" type="text" name="skills" placeholder="JavaScript, React, CSS" required>
+
+        <div class="form-actions">
+          <button type="button" class="btn prev">Back</button>
+          <button type="button" class="btn btn--primary next">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" data-step="2" aria-hidden="true">
+        <h2>Step 3: Upload Resume</h2>
+
+        <label for="resume">Resume (PDF, DOC, DOCX) <span aria-hidden="true">*</span></label>
+        <input id="resume" type="file" name="resume" accept=".pdf,.doc,.docx" required>
+        <div class="hint">Max size: 5MB</div>
+        <div id="fileInfo" class="file-info" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn prev">Back</button>
+          <button type="button" class="btn btn--primary next">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="form-step" data-step="3" aria-hidden="true">
+        <h2>Step 4: Review & Submit</h2>
+
+        <div id="review" class="review"></div>
+
+        <div class="form-actions">
+          <button type="button" class="btn prev">Back</button>
+          <button type="submit" class="btn btn--primary">Submit</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="analytics" aria-hidden="true">
+      <small>Started: <span id="analytics-started">0</span> · Submitted: <span id="analytics-submitted">0</span></small>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../js/loader.js"></script>
+  <script type="module" src="../js/form.js"></script>
+</body>
+</html>
